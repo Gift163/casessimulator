@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Opening Simulator - Open Cases & Get Random Items Online</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Play the best Case Opening Simulator online! Open cases, get random items with different rarities, and build your virtual inventory. Free to play, no download required.">
+    <meta name="keywords" content="case opening simulator, online case opening, random items, virtual cases, case opening game, free case opening, case opening online">
+    <meta name="author" content="Case Opening Simulator">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags (for social media) -->
+    <meta property="og:title" content="Case Opening Simulator - Open Cases & Get Random Items">
+    <meta property="og:description" content="Play the best Case Opening Simulator online! Open cases, get random items with different rarities, and build your virtual inventory.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-username.github.io/case-opening-simulator/">
+    <meta property="og:image" content="https://your-username.github.io/case-opening-simulator/og-image.png">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Case Opening Simulator - Open Cases & Get Random Items">
+    <meta name="twitter:description" content="Play the best Case Opening Simulator online! Open cases, get random items with different rarities.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎰</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .header {
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .balance {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .balance-label {
+            color: white;
+            font-weight: 500;
+        }
+
+        .balance-amount {
+            color: #FFD700;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .case-grid-container {
+            padding: 30px;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .case-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid;
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .case-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .case-emoji {
+            font-size: 2.5rem;
+        }
+
+        .case-info {
+            text-align: center;
+        }
+
+        .case-name {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .case-price {
+            color: #FFD700;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .case-items-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .item-preview {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            max-width: 100px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .open-case-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .inventory-container {
+            padding: 30px;
+            height: fit-content;
+        }
+
+        .inventory-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .inventory-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .empty-inventory {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .inventory-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .inventory-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .item-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .item-emoji {
+            font-size: 1.2rem;
+        }
+
+        .item-rarity {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .item-content {
+            margin-bottom: 12px;
+        }
+
+        .item-name {
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-value {
+            color: #FFD700;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .sell-btn {
+            width: 100%;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .inventory-actions {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+        }
+
+        .sell-all-btn {
+            width: 100%;
+        }
+
+        .case-opening-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .case-opening-container {
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .opening-title {
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .spinning-container {
+            margin: 40px 0;
+        }
+
+        .spinning-case {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .case-emoji-large {
+            font-size: 4rem;
+        }
+
+        .spinning-text {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .result-container {
+            margin: 40px 0;
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 3px solid;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { transform: translate3d(0,0,0); }
+            40%, 43% { transform: translate3d(0, -30px, 0); }
+            70% { transform: translate3d(0, -15px, 0); }
+            90% { transform: translate3d(0,-4px,0); }
+        }
+
+        .result-item-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .result-emoji {
+            font-size: 1.5rem;
+        }
+
+        .result-rarity {
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .result-item-content {
+            padding: 20px;
+        }
+
+        .result-item-name {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .result-item-value {
+            color: #FFD700;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .result-item-rarity {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .result-message {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        .opening-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .title {
+                font-size: 1.5rem;
+            }
+            
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .case-grid-container, .inventory-container {
+                padding: 20px;
+            }
+            
+            .inventory-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .inventory-list {
+                max-height: 300px;
+            }
+            
+            .opening-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header glass-effect">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="title">🎰 Case Opening Simulator</h1>
+                <div class="balance">
+                    <span class="balance-label">Balance:</span>
+                    <span class="balance-amount" id="balance">$1,000</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="case-grid-container glass-effect">
+                <h2 class="section-title">Available Cases</h2>
+                <div class="case-grid" id="caseGrid">
+                    <!-- Cases will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="inventory-container glass-effect">
+                <h2 class="section-title">Inventory</h2>
+                <div class="inventory-stats">
+                    <div class="stat">
+                        <span class="stat-label">Items:</span>
+                        <span class="stat-value" id="itemCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Total Value:</span>
+                        <span class="stat-value" id="totalValue">$0</span>
+                    </div>
+                </div>
+                <div class="inventory-list" id="inventoryList">
+                    <div class="empty-inventory">
+                        <span class="empty-icon">📦</span>
+                        <p>No items yet. Open some cases to get started!</p>
+                    </div>
+                </div>
+                <div class="inventory-actions" id="inventoryActions" style="display: none;">
+                    <button class="btn btn-primary sell-all-btn" onclick="sellAllItems()">
+                        Sell All ($0)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="case-opening-overlay" id="caseOpeningOverlay">
+        <div class="case-opening-container glass-effect">
+            <div class="case-opening-content">
+                <h2 class="opening-title" id="openingTitle">Opening Case</h2>
+                
+                <div class="spinning-container" id="spinningContainer">
+                    <div class="spinning-case">
+                        <span class="case-emoji-large" id="spinningEmoji">📦</span>
+                    </div>
+                    <p class="spinning-text">Opening case...</p>
+                </div>
+                
+                <div class="result-container" id="resultContainer" style="display: none;">
+                    <div class="result-item" id="resultItem">
+                        <div class="result-item-header" id="resultHeader">
+                            <span class="result-emoji">🎉</span>
+                            <span class="result-rarity" id="resultRarity">COMMON</span>
+                        </div>
+                        <div class="result-item-content">
+                            <h3 class="result-item-name" id="resultName">Item Name</h3>
+                            <p class="result-item-value" id="resultValue">Value: $10</p>
+                            <div class="result-item-rarity" id="resultRarityText">common Item</div>
+                        </div>
+                    </div>
+                    <p class="result-message">Congratulations! You won this item!</p>
+                </div>
+                
+                <div class="opening-actions">
+                    <button class="btn btn-secondary" onclick="closeCaseOpening()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game state
+        let balance = 1000;
+        let inventory = [];
+        let currentCase = null;
+
+        // Case definitions
+        const cases = [
+            {
+                id: 1,
+                name: "Common Case",
+                price: 50,
+                image: "📦",
+                color: "#4CAF50",
+                items: [
+                    { name: "Common Item 1", rarity: "common", value: 10, color: "#4CAF50" },
+                    { name: "Common Item 2", rarity: "common", value: 15, color: "#4CAF50" },
+                    { name: "Common Item 3", rarity: "common", value: 20, color: "#4CAF50" },
+                    { name: "Uncommon Item", rarity: "uncommon", value: 50, color: "#FF9800" },
+                    { name: "Rare Item", rarity: "rare", value: 100, color: "#2196F3" },
+                ]
+            },
+            {
+                id: 2,
+                name: "Rare Case",
+                price: 150,
+                image: "🎁",
+                color: "#2196F3",
+                items: [
+                    { name: "Uncommon Item 1", rarity: "uncommon", value: 50, color: "#FF9800" },
+                    { name: "Uncommon Item 2", rarity: "uncommon", value: 75, color: "#FF9800" },
+                    { name: "Rare Item 1", rarity: "rare", value: 150, color: "#2196F3" },
+                    { name: "Rare Item 2", rarity: "rare", value: 200, color: "#2196F3" },
+                    { name: "Epic Item", rarity: "epic", value: 500, color: "#9C27B0" },
+                ]
+            },
+            {
+                id: 3,
+                name: "Epic Case",
+                price: 500,
+                image: "💎",
+                color: "#9C27B0",
+                items: [
+                    { name: "Rare Item 1", rarity: "rare", value: 200, color: "#2196F3" },
+                    { name: "Rare Item 2", rarity: "rare", value: 300, color: "#2196F3" },
+                    { name: "Epic Item 1", rarity: "epic", value: 800, color: "#9C27B0" },
+                    { name: "Epic Item 2", rarity: "epic", value: 1000, color: "#9C27B0" },
+                    { name: "Legendary Item", rarity: "legendary", value: 2500, color: "#FFD700" },
+                ]
+            },
+            {
+                id: 4,
+                name: "Legendary Case",
+                price: 1000,
+                image: "👑",
+                color: "#FFD700",
+                items: [
+                    { name: "Epic Item 1", rarity: "epic", value: 1000, color: "#9C27B0" },
+                    { name: "Epic Item 2", rarity: "epic", value: 1500, color: "#9C27B0" },
+                    { name: "Legendary Item 1", rarity: "legendary", value: 3000, color: "#FFD700" },
+                    { name: "Legendary Item 2", rarity: "legendary", value: 5000, color: "#FFD700" },
+                    { name: "Mythic Item", rarity: "mythic", value: 10000, color: "#FF5722" },
+                ]
+            }
+        ];
+
+        // Initialize the game
+        function initGame() {
+            renderCases();
+            updateUI();
+        }
+
+        // Render cases
+        function renderCases() {
+            const caseGrid = document.getElementById('caseGrid');
+            caseGrid.innerHTML = '';
+
+            cases.forEach(caseItem => {
+                const caseCard = document.createElement('div');
+                caseCard.className = 'case-card';
+                caseCard.style.borderColor = caseItem.color;
+
+                caseCard.innerHTML = `
+                    <div class="case-image" style="background-color: ${caseItem.color}">
+                        <span class="case-emoji">${caseItem.image}</span>
+                    </div>
+                    <div class="case-info">
+                        <h3 class="case-name">${caseItem.name}</h3>
+                        <p class="case-price">$${caseItem.price}</p>
+                        <div class="case-items-preview">
+                            ${caseItem.items.slice(0, 3).map(item => 
+                                `<div class="item-preview" style="background-color: ${item.color}">${item.name}</div>`
+                            ).join('')}
+                            ${caseItem.items.length > 3 ? `<div class="more-items">+${caseItem.items.length - 3} more</div>` : ''}
+                        </div>
+                        <button class="btn btn-primary open-case-btn" onclick="openCase(${caseItem.id})">
+                            Open Case
+                        </button>
+                    </div>
+                `;
+
+                caseGrid.appendChild(caseCard);
+            });
+        }
+
+        // Open a case
+        function openCase(caseId) {
+            const caseData = cases.find(c => c.id === caseId);
+            if (!caseData) return;
+
+            if (balance < caseData.price) {
+                alert("Not enough balance!");
+                return;
+            }
+
+            balance -= caseData.price;
+            currentCase = caseData;
+            
+            // Show opening overlay
+            const overlay = document.getElementById('caseOpeningOverlay');
+            const title = document.getElementById('openingTitle');
+            const emoji = document.getElementById('spinningEmoji');
+            
+            title.textContent = `Opening ${caseData.name}`;
+            emoji.textContent = caseData.image;
+            
+            document.getElementById('spinningContainer').style.display = 'block';
+            document.getElementById('resultContainer').style.display = 'none';
+            overlay.style.display = 'flex';
+
+            // Simulate opening
+            setTimeout(() => {
+                const wonItem = getRandomItem(caseData);
+                showResult(wonItem);
+            }, 2000);
+        }
+
+        // Get random item based on weights
+        function getRandomItem(caseData) {
+            const totalWeight = caseData.items.reduce((sum, item) => {
+                const weight = item.rarity === 'common' ? 40 : 
+                             item.rarity === 'uncommon' ? 30 : 
+                             item.rarity === 'rare' ? 20 : 
+                             item.rarity === 'epic' ? 8 : 
+                             item.rarity === 'legendary' ? 1.5 : 0.5;
+                return sum + weight;
+            }, 0);
+
+            let random = Math.random() * totalWeight;
+            let currentWeight = 0;
+
+            for (const item of caseData.items) {
+                const weight = item.rarity === 'common' ? 40 : 
+                             item.rarity === 'uncommon' ? 30 : 
+                             item.rarity === 'rare' ? 20 : 
+                             item.rarity === 'epic' ? 8 : 
+                             item.rarity === 'legendary' ? 1.5 : 0.5;
+                
+                currentWeight += weight;
+                if (random <= currentWeight) {
+                    return item;
+                }
+            }
+            
+            return caseData.items[0];
+        }
+
+        // Show result
+        function showResult(item) {
+            document.getElementById('spinningContainer').style.display = 'none';
+            document.getElementById('resultContainer').style.display = 'block';
+
+            document.getElementById('resultItem').style.borderColor = item.color;
+            document.getElementById('resultHeader').style.backgroundColor = item.color;
+            document.getElementById('resultRarity').textContent = item.rarity.toUpperCase();
+            document.getElementById('resultName').textContent = item.name;
+            document.getElementById('resultValue').textContent = `Value: $${item.value}`;
+            document.getElementById('resultRarityText').textContent = `${item.rarity} Item`;
+            document.getElementById('resultRarityText').style.color = item.color;
+
+            // Add item to inventory
+            inventory.push({ ...item, id: Date.now() });
+
+            // Auto-close after 3 seconds
+            setTimeout(() => {
+                closeCaseOpening();
+            }, 3000);
+        }
+
+        // Close case opening
+        function closeCaseOpening() {
+            document.getElementById('caseOpeningOverlay').style.display = 'none';
+            currentCase = null;
+            updateUI();
+        }
+
+        // Sell item
+        function sellItem(itemId) {
+            const itemIndex = inventory.findIndex(item => item.id === itemId);
+            if (itemIndex !== -1) {
+                const item = inventory[itemIndex];
+                balance += item.value;
+                inventory.splice(itemIndex, 1);
+                updateUI();
+            }
+        }
+
+        // Sell all items
+        function sellAllItems() {
+            const totalValue = inventory.reduce((sum, item) => sum + item.value, 0);
+            balance += totalValue;
+            inventory = [];
+            updateUI();
+        }
+
+        // Update UI
+        function updateUI() {
+            // Update balance
+            document.getElementById('balance').textContent = `$${balance.toLocaleString()}`;
+
+            // Update inventory
+            const itemCount = document.getElementById('itemCount');
+            const totalValue = document.getElementById('totalValue');
+            const inventoryList = document.getElementById('inventoryList');
+            const inventoryActions = document.getElementById('inventoryActions');
+            const sellAllBtn = document.querySelector('.sell-all-btn');
+
+            itemCount.textContent = inventory.length;
+            const totalVal = inventory.reduce((sum, item) => sum + item.value, 0);
+            totalValue.textContent = `$${totalVal.toLocaleString()}`;
+
+            if (inventory.length === 0) {
+                inventoryList.innerHTML = `
+                    <div class="empty-inventory">
+                        <span class="empty-icon">📦</span>
+                        <p>No items yet. Open some cases to get started!</p>
+                    </div>
+                `;
+                inventoryActions.style.display = 'none';
+            } else {
+                inventoryList.innerHTML = inventory.map(item => `
+                    <div class="inventory-item" style="border-color: ${item.color}">
+                        <div class="item-header">
+                            <span class="item-emoji">${getRarityEmoji(item.rarity)}</span>
+                            <span class="item-rarity">${item.rarity}</span>
+                        </div>
+                        <div class="item-content">
+                            <h4 class="item-name">${item.name}</h4>
+                            <p class="item-value">$${item.value}</p>
+                        </div>
+                        <button class="btn btn-secondary sell-btn" onclick="sellItem(${item.id})">
+                            Sell
+                        </button>
+                    </div>
+                `).join('');
+                
+                inventoryActions.style.display = 'block';
+                sellAllBtn.textContent = `Sell All ($${totalVal.toLocaleString()})`;
+            }
+        }
+
+        // Get rarity emoji
+        function getRarityEmoji(rarity) {
+            switch (rarity) {
+                case 'common': return '⚪';
+                case 'uncommon': return '🟢';
+                case 'rare': return '🔵';
+                case 'epic': return '🟣';
+                case 'legendary': return '🟡';
+                case 'mythic': return '🔴';
+                default: return '⚪';
+            }
+        }
+
+        // Initialize when page loads
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html> 
